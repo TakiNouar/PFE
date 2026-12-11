@@ -21,7 +21,7 @@ Each entry: what differs, why, the source of the substitute, and the gate that c
   - 1 ms doublets: up to +17 % (NMDA), reported. No BLA cell fires that fast.
   - Exception approved by M. T. Nouar, 2026-10-15 (`config/gate_exceptions.json`): FSI→PN GABA-A on the Poisson 20 Hz train without refractory period, peak +5.9 %, caused by 1.5–3 ms intervals an FSI cannot produce.
 
-## S-DEV-1 — Simplified cells (implemented 2026-10-15 to 2026-10-21; gate S1: 69 of 71, 2 pending)
+## S-DEV-1 — Simplified cells (implemented 2026-10-15 to 2026-10-21; gate S1: PASS with 2 approved exceptions)
 
 - **What:**
   - **FSI:** one compartment with an exponential spike onset and a refractory period; no adaptation.
@@ -42,10 +42,10 @@ Each entry: what differs, why, the source of the substitute, and the gate that c
   - **Back-propagating kick and kD:** Feng's apical dendrite carries Na, K and Ca channels. A passive lumped dendrite gives too little response to dendritic input (−30 % to −57 % before these two were added).
   - **Feng's calcium- and voltage-gated sAHP:** his PN-A shortens its pauses under input (intervals down to 340 ms, no bursts), and an exponentially fading brake could not. The gate constants are fitted because the reset cell has no spike shape, so its voltage path after a spike differs from Feng's.
 - **What a passive two-compartment cell cannot do:** reproduce Feng's 63 % rise time (34.9 ms), which is longer than his slowest time constant because of Ih. Ours is 23.5 ms. Reported, not gated.
-- **Gate S1** (`outputs/S1_cells.json`, exact CPU mode): **69 of 71 checks pass.**
-  - **Open 1:** PN-A first-spike latency at 1.5 nA, 3.7 vs 3.3 ms.
-  - **Open 2:** PN-A dendritic-input rate, 0.50 vs 0.70 Hz (U31).
-  - **Decision pending (M. T. Nouar):** approve both as exceptions (recommended) or try once more on PN-A.
+- **Gate S1** (`outputs/S1_cells.json`, exact CPU mode): **PASS with 2 approved exceptions** (69 of 71 checks within tolerance).
+  - **Exception 1:** PN-A first-spike latency at 1.5 nA, 3.7 vs 3.3 ms.
+  - **Exception 2:** PN-A dendritic-input rate, 0.50 vs 0.70 Hz (U31).
+  - **Approved by M. T. Nouar, 2026-12-11** (`config/gate_exceptions.json`, list "S1"). Whether exception 2 matters is judged at network level by gates S3 and S4.
 - **Source of targets:** Block A (`simulation/outputs/blockA/single_cells_full.json`, `passive_tau.json`), the stage-2 reference (`stage2_reference.json`) and Feng's PN-A spike times under input (`drive_spike_times_seed1.json`).
 
 ## S-DEV-2 — No depolarization block (decided 2026-10-15)

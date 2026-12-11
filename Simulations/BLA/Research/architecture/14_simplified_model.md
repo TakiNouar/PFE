@@ -143,7 +143,7 @@ Kinetics and depression are Feng's code values (DEV-003, DEV-004; `simulation/me
 
 ## 6. Gates
 
-**S1 — Single cells (CPU, double precision), against Block A:** *69 of 71 checks pass, 2026-10-21 (`simplified/outputs/S1_cells.json`). Open: PN-A latency at 1.5 nA and PN-A dendritic-input rate (−28 %); decision pending.*
+**S1 — Single cells (CPU, double precision), against Block A:** *PASS with 2 approved exceptions (2026-12-11; `simplified/outputs/S1_cells.json`): PN-A latency at 1.5 nA and PN-A dendritic-input rate (−28 %), approved by M. T. Nouar in `simplified/config/gate_exceptions.json`.*
 - **Passive:** resting potential within ±1 mV; input resistance and time constant within ±10 %.
 - **Firing:** spike counts within ±10 % (±1 below 10 spikes) at 0.1–1.0 nA (PN-C 1.5 nA exempt: block not modelled).
 - **Latency** within ±10 %.

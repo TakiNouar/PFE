@@ -23,7 +23,7 @@ Both are kept once per presynaptic cell, so they cost nothing per connection. Th
 
 **Approved exception** (M. T. Nouar, 2026-10-15; `config/gate_exceptions.json`): FSI→PN GABA-A on the reference Poisson 20 Hz train, peak +5.9 %. That train has no refractory period and contains intervals of 1.5–3 ms, which an FSI cannot produce.
 
-## 2. Cells — gate S1: 69 of 71 checks pass (2 open, decision pending)
+## 2. Cells — gate S1: PASS with 2 approved exceptions (69 of 71 checks within tolerance)
 
 ### The cell model as it stands
 
@@ -69,7 +69,10 @@ Both are kept once per presynaptic cell, so they cost nothing per connection. Th
 
 Feng's references: Block A (`single_cells_full.json`, `passive_tau.json`), the sharper stage-2 reference (`simulation/outputs/blockA/stage2_reference.json`: 10 cells × 60 s of noise; dendritic input over 3 noise seeds) and Feng's PN-A spike times under input (`drive_spike_times_seed1.json`).
 
-### Decision pending (M. T. Nouar)
+### Decision (M. T. Nouar, 2026-12-11): option (a)
+
+Both failures are approved as exceptions (`simplified/config/gate_exceptions.json`, list "S1"); `cell_check.py` now reads that list as `synapse_check.py` does. Re-run on 2026-12-11: **Gate S1 PASS with 2 approved exceptions**, same values as before. The options that were weighed:
+
 
 - **(a) Recommended:** approve both failures as recorded exceptions and build the network. Gates S3 and S4 will show whether PN-A's weaker response to dendritic input matters at network level. Feng's network PN-A (0.51 Hz in Block B) already fires above rat type-1 cells (0.21 Hz).
 - **(b)** One more targeted PN-A attempt first (for example, its calcium decay time). About 30–45 min, with no guarantee.

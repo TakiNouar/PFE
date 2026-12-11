@@ -8,5 +8,21 @@
    "evidence": "Same synapse with physiological random trains (no interval below 5 ms): peak +2.6 % / charge +2.0 % at 20 Hz, +0.6 % / +1.4 % at 50 Hz. FSI_to_FSI GABA passes the same train (+1.3 %).",
    "approved": "M. T. Nouar, 2026-10-15"
   }
+ ],
+ "S1": [
+  {
+   "key": "PN_A first-spike latency, 1.5 nA",
+   "observed": "3.7 ms vs Feng 3.3 ms (+12 %, limit 10 %)",
+   "reason": "One time step (0.1 ms) beyond the limit at the strongest current only; every other PN_A latency, rate and count check passes.",
+   "evidence": "outputs/S1_cells.json; reports/08_simplified_cells_synapses_oct2026.md section 2.",
+   "approved": "M. T. Nouar, 2026-12-11"
+  },
+  {
+   "key": "PN_A dendritic-input rate",
+   "observed": "0.50 Hz vs Feng 0.70 Hz (-28 %, limit 15 %)",
+   "reason": "Feng's PN_A shortens its sAHP pauses more under synaptic input than the fitted cell (U31). Its effect on network behaviour is judged by gates S3 and S4 rather than by a further single-cell fit.",
+   "evidence": "outputs/S1_cells.json and simulation/outputs/blockA/stage2_reference.json; open item U31.",
+   "approved": "M. T. Nouar, 2026-12-11"
+  }
  ]
 }

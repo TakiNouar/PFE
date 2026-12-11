@@ -569,7 +569,14 @@
    "value": 3.7000000000000455,
    "target": 3.29999999946142,
    "pass": false,
-   "rule": "+-10 %"
+   "rule": "+-10 %",
+   "approved_exception": {
+    "key": "PN_A first-spike latency, 1.5 nA",
+    "observed": "3.7 ms vs Feng 3.3 ms (+12 %, limit 10 %)",
+    "reason": "One time step (0.1 ms) beyond the limit at the strongest current only; every other PN_A latency, rate and count check passes.",
+    "evidence": "outputs/S1_cells.json; reports/08_simplified_cells_synapses_oct2026.md section 2.",
+    "approved": "M. T. Nouar, 2026-12-11"
+   }
   },
   {
    "check": "PN_A 4 s count, 0.4 nA",
@@ -625,7 +632,14 @@
    "value": 0.5020833333333333,
    "target": 0.7000000000000001,
    "pass": false,
-   "rule": "+-15 %"
+   "rule": "+-15 %",
+   "approved_exception": {
+    "key": "PN_A dendritic-input rate",
+    "observed": "0.50 Hz vs Feng 0.70 Hz (-28 %, limit 15 %)",
+    "reason": "Feng's PN_A shortens its sAHP pauses more under synaptic input than the fitted cell (U31). Its effect on network behaviour is judged by gates S3 and S4 rather than by a further single-cell fit.",
+    "evidence": "outputs/S1_cells.json and simulation/outputs/blockA/stage2_reference.json; open item U31.",
+    "approved": "M. T. Nouar, 2026-12-11"
+   }
   },
   {
    "check": "PN_C noise-only rate",
@@ -782,7 +796,7 @@
    "rule": "silent (< 0.05 Hz), as Feng's FSIs"
   }
  ],
- "status": "FAIL (2 of 71 checks)",
+ "status": "PASS with 2 approved exceptions",
  "backend": "single_threaded_cpu",
  "precision": "double",
  "dt_ms": 0.1,

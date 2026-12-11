@@ -168,8 +168,14 @@ def main():
     fr = float(np.mean(noise_rates))
     check("FSI noise-only rate", fr, 0.0, fr < 0.05, "silent (< 0.05 Hz), as Feng's FSIs")
 
-    n_fail = sum(1 for c in checks if not c["pass"])
-    status = "PASS" if n_fail == 0 else f"FAIL ({n_fail} of {len(checks)} checks)"
+    exc_path = CONFIG_DIR / "gate_exceptions.json"
+    approved = {e["key"]: e for e in json.loads(exc_path.read_text(encoding="utf-8")).get("S1", [])} if exc_path.exists() else {}
+    failed = [c for c in checks if not c["pass"]]
+    for c in failed:
+        c["approved_exception"] = approved.get(c["check"])
+    n_unapproved = sum(1 for c in failed if c["check"] not in approved)
+    status = (f"FAIL ({n_unapproved} of {len(checks)} checks)" if n_unapproved else
+              f"PASS with {len(failed)} approved exception{'s' if len(failed) != 1 else ''}" if failed else "PASS")
     report.update(rows=rows, stage2=meas, checks=checks, status=status,
                   backend=BACKEND, precision="double", dt_ms=DT,
                   reported_only={k: {"t63_ms": v["t63_ms"]} for k, v in pas.items()})
@@ -178,7 +184,8 @@ def main():
     figure(t, rows, tt, tr, tf, trf)
     for c in checks:
         if not c["pass"]:
-            print(f"  FAIL {c['check']}: {c['value']} (Feng {c['target']}, {c['rule']})")
+            tag = "EXCEPTION" if c.get("approved_exception") else "FAIL"
+            print(f"  {tag} {c['check']}: {c['value']} (Feng {c['target']}, {c['rule']})")
     print(f"Gate S1: {status}; passive " + "; ".join(
         f"{k} {v['vrest_mV']:.1f} mV / {v['rin_MOhm']:.0f} MOhm / tau {v['tau_slow_ms']:.1f} (t63 {v['t63_ms']:.1f}) ms"
         for k, v in pas.items()))

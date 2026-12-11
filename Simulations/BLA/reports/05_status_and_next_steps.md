@@ -1,6 +1,6 @@
 # BLA — Status and Next Steps
 
-**Updated:** 2026-11-12
+**Updated:** 2026-12-11
 **Purpose:** the self-contained starting point for the next working session.
 **Git:** branch `run1-redesign`, merged into `main` on 2026-11-12.
 **Specs and history:**
@@ -19,7 +19,7 @@
 | Feng reference, network (Block B) | **Done** 2026-10-15: 200 cells, 3 seeds, threat ×2/×4/×8 (`07_blockB_reference_oct2026.md`, `simulation/outputs/blockB/reference_summary.json`) |
 | Engine benchmark | **Done** (`06`): GPU real time up to ~70,000 neurons; CPU ~2,000–3,000 |
 | Simplified synapses (gate S2) | **PASS with 1 approved exception** (`08`) |
-| Simplified cells (gate S1) | **69 of 71 checks pass.** Two open: PN-A latency at 1.5 nA (3.7 vs 3.3 ms) and PN-A dendritic-input rate (0.50 vs 0.70 Hz). **Decision pending** (`08` section 2) |
+| Simplified cells (gate S1) | **PASS with 2 approved exceptions** (2026-12-11): PN-A latency at 1.5 nA (3.7 vs 3.3 ms) and PN-A dendritic-input rate (0.50 vs 0.70 Hz) (`08` section 2) |
 | 1,000-cell simplified network (gates S3–S6) | Not started |
 | Live mode with the LLM | Not started (spec 14 section 7) |
 | Detailed-model tools | Kept: launcher, live viewer, gate R2, benchmark (`simulation/bla_sim/`) |
@@ -41,9 +41,7 @@
 
 ## 3. Next steps, in order
 
-1. **Decide the two open S1 checks** (`08` section 2).
-   - (a), recommended: approve both as exceptions in `simplified/config/gate_exceptions.json` (add an "S1" list, then make `cell_check.py` read it as `synapse_check.py` does) and record them in S-DEV-1.
-   - (b) One more PN-A fitting attempt first.
+1. ~~Decide the two open S1 checks~~: done 2026-12-11, both approved as exceptions.
 2. **Build the 1,000-cell simplified network in GeNN** (spec 14 sections 5, 6, 8):
    - `bla_simple/network.py`: wiring with the `simulation/bla_sim` named streams and in-degree rule; per-connection delays via dendritic delays.
    - `bla_simple/inputs.py`: Feng's afferent trains and the threat.
