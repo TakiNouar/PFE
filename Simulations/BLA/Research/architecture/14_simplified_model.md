@@ -199,9 +199,8 @@ Simulations/BLA/simplified/
 │   ├── cells.py, fit_cells.py  ✔ cell models and S1 fitting (FSI, PN stages 1 and 2)
 │   ├── cell_check.py           ✔ gate S1 (exact CPU mode)
 │   ├── synapse_check.py        ✔ S2 (PASS with 1 approved exception)
-│   ├── network.py              ☐ wiring, delays, gaps (reuses simulation/bla_sim streams and wiring rules)
-│   ├── inputs.py               ☐ noise, Feng's afferent trains, threat
-│   ├── run.py                  ☐ offline runs (CPU or GPU backend)
+│   ├── network.py              ✔ wiring, delays, gaps, afferents (reuses bla_sim draws: network.py, inputs.py)
+│   ├── run.py                  ✔ offline runs (CPU or GPU backend), bla_sim schedules and metrics
 │   ├── gates.py                ☐ S3–S6 (metrics reused from simulation/bla_sim/metrics.py)
 │   └── live.py                 ☐ live stepping loop (section 7)
 └── outputs/

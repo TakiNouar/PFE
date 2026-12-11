@@ -53,40 +53,53 @@ def build_trains(types, cfg, seed, t_end, threat_windows):
     return out, np.array(rates)
 
 
-def connect_afferents(net, trains):
-    """Feng's afferent wiring at our size: each train -> 40 PNs and k FSIs (architecture/06)."""
-    h, cfg, types = net.h, net.cfg, net.types
+def afferent_connections(types, cfg, seed):
+    """Feng's afferent wiring at our size: each train -> 40 PNs and k FSIs (architecture/06).
+    Returns one (train, gid, kind, weight, delay_ms) per connection; shared by both models."""
     a = cfg["afferents"]
     m, n_pn_per, k_fsi = train_layout(types, cfg)
     pn = np.nonzero(types != "FSI")[0]
     fsi = np.nonzero(types == "FSI")[0]
-    r_t, r_w = stream(net.seed, "aff_targets"), stream(net.seed, "aff_weights")
+    r_t, r_w = stream(seed, "aff_targets"), stream(seed, "aff_weights")
     mu_p, s_p = lognormal_params(*a["weight_mean_var_PN"])
     mu_f, s_f = lognormal_params(*a["weight_mean_var_FSI"])
     lo, hi = a["delay_uniform_ms"]
-    keep, n_conn = [], 0
-    for times in trains:
-        vec = h.Vector(times)
-        vs = h.VecStim()
-        vs.play(vec)
-        keep += [vec, vs]
+    out = []
+    for tr in range(m):
         targets = [(int(g), "PN") for g in r_t.choice(pn, n_pn_per, replace=False)]
         if k_fsi > 0:
             targets += [(int(g), "FSI") for g in r_t.choice(fsi, k_fsi, replace=False)]
         for gid, kind in targets:
             w = r_w.lognormal(mu_p, s_p) if kind == "PN" else r_w.lognormal(mu_f, s_f)
-            d = r_w.uniform(lo, hi)
-            if net.level == "full":
-                syn = getattr(h, "pyrD2pyrD_STFD" if kind == "PN" else "pyrD2interD_STFD")(net.cells[gid].dend(0.9))
-                syn.initW = float(w)
-                nc = h.NetCon(vs, syn)
-                nc.weight[0] = 1.0
-                keep.append(syn)
-            else:
-                nc = h.NetCon(vs, net.exc_target(gid, "aff"))
-                nc.weight[0] = float(w)
-            nc.delay = float(d)
-            keep.append(nc)
-            n_conn += 1
+            out.append((tr, gid, kind, w, r_w.uniform(lo, hi)))
+    return out
+
+
+def connect_afferents(net, trains):
+    """NEURON side of afferent_connections: one VecStim per train, one NetCon per connection."""
+    h = net.h
+    m, n_pn_per, k_fsi = train_layout(net.types, net.cfg)
+    keep, stims = [], []
+    for times in trains:
+        vec = h.Vector(times)
+        vs = h.VecStim()
+        vs.play(vec)
+        keep += [vec, vs]
+        stims.append(vs)
+    n_conn = 0
+    for tr, gid, kind, w, d in afferent_connections(net.types, net.cfg, net.seed):
+        vs = stims[tr]
+        if net.level == "full":
+            syn = getattr(h, "pyrD2pyrD_STFD" if kind == "PN" else "pyrD2interD_STFD")(net.cells[gid].dend(0.9))
+            syn.initW = float(w)
+            nc = h.NetCon(vs, syn)
+            nc.weight[0] = 1.0
+            keep.append(syn)
+        else:
+            nc = h.NetCon(vs, net.exc_target(gid, "aff"))
+            nc.weight[0] = float(w)
+        nc.delay = float(d)
+        keep.append(nc)
+        n_conn += 1
     net._keep += keep
     return {"trains": m, "PNs_per_train": n_pn_per, "FSIs_per_train": k_fsi, "connections": n_conn}

@@ -20,7 +20,7 @@
 | Engine benchmark | **Done** (`06`): GPU real time up to ~70,000 neurons; CPU ~2,000–3,000 |
 | Simplified synapses (gate S2) | **PASS with 1 approved exception** (`08`) |
 | Simplified cells (gate S1) | **PASS with 2 approved exceptions** (2026-12-11): PN-A latency at 1.5 nA (3.7 vs 3.3 ms) and PN-A dendritic-input rate (0.50 vs 0.70 Hz) (`08` section 2) |
-| 1,000-cell simplified network (gates S3–S6) | Not started |
+| 1,000-cell simplified network (gates S3–S6) | **Built 2026-12-11** (`bla_simple/network.py`, `run.py`; same draws as `bla_sim`). Rest, 5 seeds, CPU: PN-A 0.27–0.28 Hz, PN-C 0.78–0.81 Hz, PN 0.43 Hz, FSI 18.9–19.5 Hz, synchrony < 0.01, ISI CV 0.58; same seed gives identical spikes; 1.4–2× slower than real time on one CPU core. **Open:** FSI 19 Hz is inside the 10–30 Hz guard but below the 22–27 Hz rat target (S-DEV-5 decision pending). `gates.py`, S4–S6 not started |
 | Live mode with the LLM | Not started (spec 14 section 7) |
 | Detailed-model tools | Kept: launcher, live viewer, gate R2, benchmark (`simulation/bla_sim/`) |
 | Block C, 6-segment main level | Dropped (2026-10-14) |
