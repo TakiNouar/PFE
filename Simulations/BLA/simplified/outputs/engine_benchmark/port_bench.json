@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-12 04:15",
+ "K_gates_per_compartment": 15,
+ "substeps": 2,
+ "dt_ms": 0.1,
+ "note": "Run while 4 NEURON processes occupied the CPU (overnight 2026-12-12); GPU timings may be slightly pessimistic.",
+ "results": [
+  {
+   "backend": "cuda",
+   "precision": "float",
+   "n": 1000,
+   "kind": "empty",
+   "sim_ms": 5000.0,
+   "us_per_step": 13.619433735131686,
+   "real_time_factor": 0.13619433735131686
+  },
+  {
+   "backend": "cuda",
+   "precision": "float",
+   "n": 1000,
+   "kind": "standin",
+   "sim_ms": 5000.0,
+   "us_per_step": 59.60765863424186,
+   "real_time_factor": 0.5960765863424186,
+   "finite": true,
+   "v_min": -16.40310287475586,
+   "v_max": -14.26956558227539
+  },
+  {
+   "backend": "cuda",
+   "precision": "double",
+   "n": 1000,
+   "kind": "standin",
+   "sim_ms": 2000.0,
+   "us_per_step": 394.7694343441246,
+   "real_time_factor": 3.947694343441246,
+   "finite": true,
+   "v_min": -17.14112239875339,
+   "v_max": -14.145390115850894
+  },
+  {
+   "backend": "single_threaded_cpu",
+   "precision": "double",
+   "n": 1000,
+   "kind": "standin",
+   "sim_ms": 200.0,
+   "us_per_step": 5901.694499997474,
+   "real_time_factor": 59.01694499997474,
+   "finite": true,
+   "v_min": -15.852610025269778,
+   "v_max": -14.50863329512206
+  }
+ ]
+}

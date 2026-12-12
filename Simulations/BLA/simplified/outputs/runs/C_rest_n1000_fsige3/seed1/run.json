@@ -1,0 +1,151 @@
+{
+ "block": "C_rest",
+ "n": 1000,
+ "seed": 1,
+ "schedule": {
+  "settle_ms": 3000,
+  "rest_ms": 30000,
+  "trials": [],
+  "t_end_ms": 33000
+ },
+ "network": {
+  "n_total": 1000,
+  "seed": 1,
+  "backend": "single_threaded_cpu",
+  "precision": "double",
+  "counts": {
+   "PN_A": 640,
+   "PN_C": 260,
+   "FSI": 100
+  },
+  "cube_side_mm": 0.4666611359335675,
+  "connections": 84023,
+  "in_degree": {
+   "PN_PN": {
+    "K": 24.98,
+    "n_pre": 899,
+    "p": 0.027786429365962182,
+    "weight_scale": 1.0
+   },
+   "FSI_PN": {
+    "K": 42.6,
+    "n_pre": 100,
+    "p": 0.426,
+    "weight_scale": 1.0
+   },
+   "PN_FSI": {
+    "K": 214.8,
+    "n_pre": 900,
+    "p": 0.23866666666666667,
+    "weight_scale": 1.0
+   },
+   "FSI_FSI": {
+    "K": 21.6,
+    "n_pre": 99,
+    "p": 0.2181818181818182,
+    "weight_scale": 1.0
+   }
+  },
+  "gap_pairs": 375,
+  "gap_coupling_coefficient": 0.06911331944740394,
+  "afferents": {
+   "trains": 67,
+   "PNs_per_train": 40,
+   "FSIs_per_train": 5,
+   "connections": 3015,
+   "train_rate_Hz_mean": 1.0699231117141568
+  },
+  "delay_steps": {
+   "PN_PN_AMPA": [
+    7,
+    15
+   ],
+   "PN_PN_NMDA": [
+    7,
+    15
+   ],
+   "PN_FSI_AMPA": [
+    7,
+    15
+   ],
+   "PN_FSI_NMDA": [
+    7,
+    15
+   ],
+   "FSI_PN_GABA": [
+    7,
+    15
+   ],
+   "FSI_FSI_GABA": [
+    7,
+    15
+   ],
+   "aff_PN_AMPA": [
+    4,
+    9
+   ],
+   "aff_PN_NMDA": [
+    4,
+    9
+   ],
+   "aff_FSI_AMPA": [
+    4,
+    9
+   ],
+   "aff_FSI_NMDA": [
+    4,
+    9
+   ]
+  },
+  "weight_factor": {},
+  "pnpn_ampa": true,
+  "fsi_ge0_factor": 3.0
+ },
+ "conditions": {},
+ "timing": {
+  "build_s": 16.281924800001434,
+  "simulate_wall_s": 71.0145160999964,
+  "real_time_factor": 2.1519550333332242
+ },
+ "metrics": {
+  "rest": {
+   "PN_A": {
+    "mean_Hz": 0.23942708333333335,
+    "sd_Hz": 0.12413318156920436,
+    "silent_fraction": 0.0453125
+   },
+   "PN_C": {
+    "mean_Hz": 0.6266666666666667,
+    "sd_Hz": 0.5507089447978323,
+    "silent_fraction": 0.057692307692307696
+   },
+   "PN": {
+    "mean_Hz": 0.35129629629629633,
+    "sd_Hz": 0.35969060588454516,
+    "silent_fraction": 0.04888888888888889
+   },
+   "FSI": {
+    "mean_Hz": 20.629,
+    "sd_Hz": 9.635772073084981,
+    "silent_fraction": 0.0
+   }
+  },
+  "rest_range_PN_Hz": {
+   "mean": 0.3512962962962963,
+   "sd": 0.03839081394469355,
+   "low": 0.2745146684069092,
+   "high": 0.42807792418568336
+  },
+  "synchrony": {
+   "index": 0.004006758773585168,
+   "pairs": 100,
+   "eligible_PNs": 676
+  },
+  "isi_cv": {
+   "mean": 0.6048437233246553,
+   "cells": 676
+  },
+  "threat": {}
+ },
+ "dt_ms": 0.1
+}

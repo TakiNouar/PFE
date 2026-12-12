@@ -25,6 +25,15 @@
 | Detailed-model tools | Kept: launcher, live viewer, gate R2, benchmark (`simulation/bla_sim/`) |
 | Block C, 6-segment main level | Dropped (2026-10-14) |
 
+### Update 2026-12-12: option A (no more tape)
+
+- **Diagnosis:** the simplified network is ~1/3 quieter than Feng's because of the cell design (passive dendrite + bAP kick + gain kD, fitted to current steps), not its parameters. Tuning the FSI background was tried and rejected (the PN-FSI loop cancels it). Research: `research_notes/BLA reduction and simulation options/` (`findings.md`, `simulation_tooling.md`).
+- **Decision (M. T. Nouar):** option A — port Feng's own 6-segment cell (`coarse_d2_p3`: Feng's channels, Gate R1 passed, matches Feng under afferent input) to a custom GeNN model, with Feng's kinetic synapses; about one week, stop points after the benchmark and after the single-cell checks.
+- **Step 0 benchmark** (`simplified/engine_benchmark/port_bench.py`, laptop GTX 1650 Ti): empty GeNN step 13.6 µs; 1,000 stand-in 6-compartment cells (15 gates per compartment, 2 × 0.05 ms sub-steps, implicit per-compartment voltage, explicit axial coupling) 0.60× real time in float, 3.9× in double, 59× on one CPU core. A fully explicit voltage update is unsafe at 0.05 ms (soma gNa + gsAHP limit ≈ 0.048 ms). The stand-in did not spike, so stability during spikes is checked with the real channels.
+- **Port reference** (`simulation/bla_sim/port_reference.py` → `simulation/outputs/port_reference/`): coarse_d2_p3 PN-A and PN-C under the Block A protocols, every segment's voltage, channel states and calcium at 0.1 ms; spike counts equal Block A.
+- **Feng's 6-segment cell in the 1,000-cell network** (reduced level, rest, 2 seeds): PN-A 0.42–0.43, PN-C 0.85–0.87, PN 0.55, FSI 31.1–31.3 Hz, ISI CV 0.71–0.72. More active than the simplified network (PN 0.43, FSI 19 Hz); FSIs above the rat range (22–27 Hz), U30.
+- **Block B now 5 seeds** (`outputs/blockB/reference_summary.json`): PN 0.643 ± 0.003, FSI 35.1 ± 0.4 Hz; FSI depolarization block only in seed 3.
+
 ## 2. Decisions in force (all by M. T. Nouar)
 
 | Decision | Choice |
